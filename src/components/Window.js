@@ -1,4 +1,4 @@
-import { useState, useRef } from 'react';
+import { useState, useRef, useCallback } from 'react';
 import { useApp } from '@/context/AppContext';
 import { useTheme } from '@/context/ThemeContext';
 import { motion, AnimatePresence } from 'framer-motion';
@@ -7,13 +7,15 @@ import WindowTitleBar from '@/system/components/WindowTitleBar';
 import WindowGroupIndicator from '@/system/components/WindowGroupIndicator';
 import { useWindowResize } from '@/hooks/useWindowResize';
 import useWindowDrag from '@/hooks/useWindowDrag';
+import useWindowPlacement from '@/hooks/useWindowPlacement';
+import getSnapLayoutPicker from '@/lib/snapLayoutPicker';
 import useWindowSnap from '@/hooks/useWindowSnap';
 import ResizeHandles from '@/system/components/ResizeHandles';
 import TabManagerService from '@/system/services/TabManagerService';
 import { TASKBAR_HEIGHT } from '@/system/config/window';
 
 export default function Window({ app, children }) {
-  const { state, dispatch } = useApp();
+  const { state, dispatch, windowBounds } = useApp();
   const { theme } = useTheme();
 
   const [isMaximized, setIsMaximized] = useState(false);
@@ -29,12 +31,12 @@ export default function Window({ app, children }) {
   // Grouped windows are rendered by the group manager instead.
   const isGrouped = group !== undefined;
 
-  const initialPosition = {
+  const initialPosition = app.placement?.position ?? {
     x: 100 + Math.random() * 200,
     y: 100 + Math.random() * 100,
   };
 
-  const initialSize = {
+  const initialSize = app.placement?.size ?? {
     width: 600,
     height: app.id === 'settings' ? 350 : 400,
   };
@@ -51,6 +53,22 @@ export default function Window({ app, children }) {
     size: initialSize,
     position: initialPosition,
   });
+
+  const applyPlacement = useCallback(
+    ({ size, position }) => {
+      updateWindow(size, position);
+      setIsMaximized(false);
+    },
+    [updateWindow],
+  );
+  useWindowPlacement({
+    id: app.id,
+    placement: app.placement,
+    registry: windowBounds,
+    bounds: { size, position },
+    apply: applyPlacement,
+  });
+  const snapPicker = getSnapLayoutPicker(app, state, dispatch);
 
   const { snapPreview, updatePreviewFor, applySnapIfAny, clearPreview } =
     useWindowSnap({
@@ -217,6 +235,7 @@ export default function Window({ app, children }) {
               duration: 0.2,
               ease: 'easeOut',
             }}
+            data-testid={`app-window-${app.id}`}
             className={`absolute ${theme.window.bg} ${theme.window.border} border rounded-lg shadow-lg overflow-hidden`}
             style={{
               left: position.x,
@@ -231,6 +250,7 @@ export default function Window({ app, children }) {
             {/* Window title bar */}
             <WindowTitleBar
               app={app}
+              snapPicker={snapPicker}
               theme={theme}
               isMaximized={isMaximized}
               onMouseDown={handleMouseDown}

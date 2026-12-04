@@ -489,7 +489,10 @@ export default function Desktop() {
         {state.openApps.map((app) => renderWindow(app))}
 
         {/* Taskbar */}
-        <Taskbar onAvatarEdit={() => setShowAvatarEditor(true)} />
+        <Taskbar
+          locked={locked}
+          onAvatarEdit={() => setShowAvatarEditor(true)}
+        />
 
         {/* Avatar Editor */}
         {showAvatarEditor && (

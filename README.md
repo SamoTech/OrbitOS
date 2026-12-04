@@ -28,6 +28,8 @@ own container, and the app hot-reloads when you edit files. See
 
 - 🖥️ Desktop with wallpapers, a taskbar with Start Menu and clock, and a lock screen
 - 🪟 Windows you can drag, resize, minimize, maximize, snap to screen edges and group into tabs
+- Arrange two open windows with **Snap layout** in the title bar. Use **Window layouts** in the taskbar to save and reopen an arrangement of ungrouped windows on this browser.
+- Find and focus an open or minimized window through the launcher (Ctrl+Space).
 - 🧩 Built-in apps: Notes, Browser, Settings, File Manager, Calculator, System Monitor, Weather, Music Player and App Store
 - 👥 Real-time collaborative Notes over Socket.io, with document sharing
 - 🔐 Accounts with JWT sessions in HTTP-only cookies, password change and avatars

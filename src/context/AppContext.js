@@ -1,4 +1,4 @@
-import { createContext, useContext, useReducer } from 'react';
+import { createContext, useContext, useReducer, useRef } from 'react';
 
 const AppContext = createContext();
 
@@ -46,6 +46,24 @@ function appReducer(state, action) {
         activeApp: action.payload.id,
         nextZIndex: state.nextZIndex + 1,
       };
+    case 'PLACE_WINDOWS': {
+      const placements = new Map(
+        action.payload.map((window) => [window.id, window]),
+      );
+      return {
+        ...state,
+        openApps: state.openApps.map((app) => {
+          const target = placements.get(app.id);
+          return target?.bounds?.size && target.bounds.position && !app.groupId
+            ? {
+                ...app,
+                placement: target.bounds,
+                isMinimized: Boolean(target.isMinimized),
+              }
+            : app;
+        }),
+      };
+    }
     case 'CLOSE_APP':
       return {
         ...state,
@@ -275,9 +293,10 @@ function appReducer(state, action) {
 
 export function AppProvider({ children }) {
   const [state, dispatch] = useReducer(appReducer, initialState);
+  const windowBounds = useRef(new Map()).current;
 
   return (
-    <AppContext.Provider value={{ state, dispatch }}>
+    <AppContext.Provider value={{ state, dispatch, windowBounds }}>
       {children}
     </AppContext.Provider>
   );

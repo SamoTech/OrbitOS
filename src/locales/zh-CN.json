@@ -54,19 +54,22 @@
   },
   "launcher": {
     "title": "搜索",
-    "placeholder": "搜索应用、文件和命令…",
+    "placeholder": "搜索应用、窗口、文件和命令…",
     "results": "结果",
     "noResults": "没有结果",
-    "hint": "输入以搜索应用、文件和命令",
+    "hint": "输入以搜索应用、窗口、文件和命令",
     "groups": {
       "apps": "应用",
       "files": "文件",
-      "commands": "命令"
+      "commands": "命令",
+      "windows": "已打开的窗口"
     },
     "kinds": {
       "app": "应用",
       "file": "文件",
-      "command": "命令"
+      "command": "命令",
+      "openWindow": "已打开的窗口",
+      "minimizedWindow": "已最小化的窗口"
     },
     "commands": {
       "toggleDarkMode": "切换深色模式",
@@ -75,5 +78,29 @@
       "logOut": "退出登录",
       "useTheme": "切换到{{name}}"
     }
+  },
+  "windowLayouts": {
+    "snap": "贴靠布局",
+    "side": "窗口位置",
+    "left": "左半侧",
+    "right": "右半侧",
+    "other": "另一个窗口",
+    "none": "无",
+    "apply": "应用布局",
+    "title": "窗口布局",
+    "close": "关闭",
+    "name": "布局名称",
+    "save": "保存布局",
+    "restore": "恢复 {{name}}",
+    "remove": "删除 {{name}}",
+    "delete": "删除",
+    "empty": "暂无已保存的布局。",
+    "noWindows": "请打开一个未分组的窗口以保存布局。",
+    "duplicate": "该布局名称已被使用。",
+    "limit": "最多可以保存 {{count}} 个布局。",
+    "saved": "布局已保存。",
+    "removed": "布局已删除。",
+    "storageError": "此浏览器无法保存你的布局。",
+    "unavailable": "此布局中的应用不可用。"
   }
 }

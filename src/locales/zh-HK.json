@@ -54,19 +54,22 @@
   },
   "launcher": {
     "title": "搜尋",
-    "placeholder": "搜尋應用程式、檔案和指令…",
+    "placeholder": "搜尋應用程式、視窗、檔案和指令…",
     "results": "結果",
     "noResults": "沒有結果",
-    "hint": "輸入以搜尋應用程式、檔案和指令",
+    "hint": "輸入以搜尋應用程式、視窗、檔案和指令",
     "groups": {
       "apps": "應用程式",
       "files": "檔案",
-      "commands": "指令"
+      "commands": "指令",
+      "windows": "已開啟的視窗"
     },
     "kinds": {
       "app": "應用程式",
       "file": "檔案",
-      "command": "指令"
+      "command": "指令",
+      "openWindow": "已開啟的視窗",
+      "minimizedWindow": "已最小化的視窗"
     },
     "commands": {
       "toggleDarkMode": "切換深色模式",
@@ -75,5 +78,29 @@
       "logOut": "登出",
       "useTheme": "切換到{{name}}"
     }
+  },
+  "windowLayouts": {
+    "snap": "貼齊版面",
+    "side": "視窗位置",
+    "left": "左半邊",
+    "right": "右半邊",
+    "other": "另一個視窗",
+    "none": "無",
+    "apply": "套用版面",
+    "title": "視窗版面",
+    "close": "關閉",
+    "name": "版面名稱",
+    "save": "儲存版面",
+    "restore": "還原 {{name}}",
+    "remove": "刪除 {{name}}",
+    "delete": "刪除",
+    "empty": "暫無已儲存的版面。",
+    "noWindows": "請開啟未分組的視窗以儲存版面。",
+    "duplicate": "此版面名稱已被使用。",
+    "limit": "最多可儲存 {{count}} 個版面。",
+    "saved": "已儲存版面。",
+    "removed": "已刪除版面。",
+    "storageError": "此瀏覽器無法儲存你的版面。",
+    "unavailable": "此版面中的應用程式無法使用。"
   }
 }

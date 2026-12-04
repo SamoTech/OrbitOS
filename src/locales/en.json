@@ -54,19 +54,22 @@
   },
   "launcher": {
     "title": "Search",
-    "placeholder": "Search apps, files and commands…",
+    "placeholder": "Search apps, windows, files and commands…",
     "results": "Results",
     "noResults": "No results",
-    "hint": "Type to search apps, files and commands",
+    "hint": "Type to search apps, windows, files and commands",
     "groups": {
       "apps": "Apps",
       "files": "Files",
-      "commands": "Commands"
+      "commands": "Commands",
+      "windows": "Open windows"
     },
     "kinds": {
       "app": "App",
       "file": "File",
-      "command": "Command"
+      "command": "Command",
+      "openWindow": "Open window",
+      "minimizedWindow": "Minimized window"
     },
     "commands": {
       "toggleDarkMode": "Toggle dark mode",
@@ -75,5 +78,29 @@
       "logOut": "Log out",
       "useTheme": "Switch to {{name}}"
     }
+  },
+  "windowLayouts": {
+    "snap": "Snap layout",
+    "side": "Window position",
+    "left": "Left half",
+    "right": "Right half",
+    "other": "Other window",
+    "none": "None",
+    "apply": "Apply layout",
+    "title": "Window layouts",
+    "close": "Close",
+    "name": "Layout name",
+    "save": "Save layout",
+    "restore": "Restore {{name}}",
+    "remove": "Delete {{name}}",
+    "delete": "Delete",
+    "empty": "No saved layouts yet.",
+    "noWindows": "Open an ungrouped window to save a layout.",
+    "duplicate": "That layout name is already in use.",
+    "limit": "You can save up to {{count}} layouts.",
+    "saved": "Layout saved.",
+    "removed": "Layout deleted.",
+    "storageError": "This browser couldn't save your layouts.",
+    "unavailable": "The apps in this layout are unavailable."
   }
 }

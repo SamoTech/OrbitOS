@@ -3,9 +3,11 @@
  */
 
 import React, { memo } from 'react';
+import SnapLayoutPicker from './SnapLayoutPicker';
 
 const WindowTitleBar = ({
   app,
+  snapPicker,
   theme,
   isMaximized,
   onMouseDown,
@@ -29,6 +31,7 @@ const WindowTitleBar = ({
         {app.name}
       </span>
       <div className="flex items-center gap-1">
+        {snapPicker && <SnapLayoutPicker theme={theme} {...snapPicker} />}
         <button
           onClick={(e) => {
             e.stopPropagation();

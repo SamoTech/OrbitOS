@@ -9,6 +9,7 @@ import UserProfile from './UserProfile';
 import AvatarEditor from './AvatarEditor';
 import WindowGroupManager from '@/system/components/WindowGroupManager';
 import MusicMiniPlayer from './MusicMiniPlayer';
+import WindowLayouts from './WindowLayouts';
 import { motion } from 'framer-motion';
 
 // --- Style Constants ---
@@ -434,8 +435,8 @@ const Clock = () => {
 
 // --- The Main Taskbar Component ---
 
-export default function Taskbar({ onAvatarEdit }) {
-  const { state, dispatch } = useApp();
+export default function Taskbar({ onAvatarEdit, locked = false }) {
+  const { state, dispatch, windowBounds } = useApp();
   const { theme } = useTheme();
   const { user } = useAuth();
   const { t } = useI18n();
@@ -503,6 +504,17 @@ export default function Taskbar({ onAvatarEdit }) {
         </div>
         <div className={separatorStyle}></div>
 
+        {windowBounds && (
+          <WindowLayouts
+            userId={user?._id || user?.id}
+            state={state}
+            dispatch={dispatch}
+            registry={windowBounds}
+            availableApps={availableApps}
+            theme={theme}
+            disabled={locked}
+          />
+        )}
         {/* Window Management Buttons */}
         <motion.button
           onClick={() => setShowWindowGroupManager(true)}

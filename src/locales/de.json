@@ -54,19 +54,22 @@
   },
   "launcher": {
     "title": "Suche",
-    "placeholder": "Apps, Dateien und Befehle suchen…",
+    "placeholder": "Apps, Fenster, Dateien und Befehle suchen…",
     "results": "Ergebnisse",
     "noResults": "Keine Ergebnisse",
-    "hint": "Tippen, um Apps, Dateien und Befehle zu suchen",
+    "hint": "Apps, Fenster, Dateien und Befehle suchen",
     "groups": {
       "apps": "Apps",
       "files": "Dateien",
-      "commands": "Befehle"
+      "commands": "Befehle",
+      "windows": "Offene Fenster"
     },
     "kinds": {
       "app": "App",
       "file": "Datei",
-      "command": "Befehl"
+      "command": "Befehl",
+      "openWindow": "Offenes Fenster",
+      "minimizedWindow": "Minimiertes Fenster"
     },
     "commands": {
       "toggleDarkMode": "Dunkelmodus umschalten",
@@ -75,5 +78,29 @@
       "logOut": "Abmelden",
       "useTheme": "Zu {{name}} wechseln"
     }
+  },
+  "windowLayouts": {
+    "snap": "Fenster anordnen",
+    "side": "Fensterposition",
+    "left": "Linke Hälfte",
+    "right": "Rechte Hälfte",
+    "other": "Weiteres Fenster",
+    "none": "Keines",
+    "apply": "Anordnung anwenden",
+    "title": "Fensteranordnungen",
+    "close": "Schließen",
+    "name": "Name der Anordnung",
+    "save": "Anordnung speichern",
+    "restore": "{{name}} wiederherstellen",
+    "remove": "{{name}} löschen",
+    "delete": "Löschen",
+    "empty": "Noch keine gespeicherten Anordnungen.",
+    "noWindows": "Öffne ein nicht gruppiertes Fenster, um eine Anordnung zu speichern.",
+    "duplicate": "Dieser Name ist bereits vergeben.",
+    "limit": "Du kannst bis zu {{count}} Anordnungen speichern.",
+    "saved": "Anordnung gespeichert.",
+    "removed": "Anordnung gelöscht.",
+    "storageError": "Dieser Browser konnte deine Anordnungen nicht speichern.",
+    "unavailable": "Die Apps in dieser Anordnung sind nicht verfügbar."
   }
 }

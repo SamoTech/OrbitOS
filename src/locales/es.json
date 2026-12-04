@@ -54,19 +54,22 @@
   },
   "launcher": {
     "title": "Buscar",
-    "placeholder": "Buscar apps, archivos y comandos…",
+    "placeholder": "Buscar aplicaciones, ventanas, archivos y comandos…",
     "results": "Resultados",
     "noResults": "Sin resultados",
-    "hint": "Escribe para buscar apps, archivos y comandos",
+    "hint": "Escribe para buscar aplicaciones, ventanas, archivos y comandos",
     "groups": {
       "apps": "Apps",
       "files": "Archivos",
-      "commands": "Comandos"
+      "commands": "Comandos",
+      "windows": "Ventanas abiertas"
     },
     "kinds": {
       "app": "App",
       "file": "Archivo",
-      "command": "Comando"
+      "command": "Comando",
+      "openWindow": "Ventana abierta",
+      "minimizedWindow": "Ventana minimizada"
     },
     "commands": {
       "toggleDarkMode": "Alternar modo oscuro",
@@ -75,5 +78,29 @@
       "logOut": "Cerrar sesión",
       "useTheme": "Cambiar a {{name}}"
     }
+  },
+  "windowLayouts": {
+    "snap": "Ajustar ventana",
+    "side": "Posición de la ventana",
+    "left": "Mitad izquierda",
+    "right": "Mitad derecha",
+    "other": "Otra ventana",
+    "none": "Ninguna",
+    "apply": "Aplicar distribución",
+    "title": "Distribuciones de ventanas",
+    "close": "Cerrar",
+    "name": "Nombre de la distribución",
+    "save": "Guardar distribución",
+    "restore": "Restaurar {{name}}",
+    "remove": "Eliminar {{name}}",
+    "delete": "Eliminar",
+    "empty": "Todavía no hay distribuciones guardadas.",
+    "noWindows": "Abre una ventana sin agrupar para guardar una distribución.",
+    "duplicate": "Ese nombre ya está en uso.",
+    "limit": "Puedes guardar hasta {{count}} distribuciones.",
+    "saved": "Distribución guardada.",
+    "removed": "Distribución eliminada.",
+    "storageError": "Este navegador no pudo guardar tus distribuciones.",
+    "unavailable": "Las aplicaciones de esta distribución no están disponibles."
   }
 }

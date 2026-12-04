@@ -21,9 +21,11 @@ import {
 } from '@/system/launcher/search';
 
 const LISTBOX_ID = 'launcher-results';
+const EMPTY_WINDOWS = [];
 
 export default function Launcher({ disabled = false }) {
-  const { dispatch } = useApp();
+  const { state, dispatch } = useApp();
+  const openApps = state?.openApps ?? EMPTY_WINDOWS;
   const { user, logout } = useAuth() || {};
   const { t } = useI18n();
   const lockContext = useLock() || {};
@@ -54,6 +56,7 @@ export default function Launcher({ disabled = false }) {
   ctxRef.current = {
     dispatch,
     apps: AppRegistry.getAllApps(),
+    openApps,
     signedIn: Boolean(userId),
     currentTheme,
     switchTheme,
@@ -142,7 +145,7 @@ export default function Launcher({ disabled = false }) {
       controller.abort();
       timers.forEach(clearTimeout);
     };
-  }, [open, query, userId]);
+  }, [open, query, userId, openApps]);
 
   const results = useMemo(() => {
     if (!open) return [];
@@ -151,7 +154,10 @@ export default function Launcher({ disabled = false }) {
       return readRecents(window.localStorage, userId)
         .map((saved) => {
           const provider = LauncherRegistry.get(saved.providerId);
-          const item = provider?.restore?.(saved, ctxRef.current);
+          const item = provider?.restore?.(saved, {
+            ...ctxRef.current,
+            openApps,
+          });
           return item ? { provider, item } : null;
         })
         .filter(Boolean)
@@ -168,7 +174,7 @@ export default function Launcher({ disabled = false }) {
       items: groups[provider.id] || [],
     }));
     return rankResults(list, query, translate);
-  }, [open, query, groups, translate, userId]);
+  }, [open, query, groups, translate, userId, openApps]);
 
   useEffect(() => setActive(0), [query]);
 
