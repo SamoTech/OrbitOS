@@ -34,6 +34,7 @@ import Calculator from '@/pages/apps/calculator';
 import AppStoreApp from '@/pages/apps/appstore';
 import WeatherApp from '@/pages/apps/weather';
 import MusicPlayerApp from '@/pages/apps/musicplayer';
+import VideoPlayerApp from '@/pages/apps/videoplayer';
 import TabManager from './TabManager';
 import WeatherWidget from './WeatherWidget';
 import { useLock } from '@/context/LockContext';
@@ -48,6 +49,7 @@ const appComponents = {
   appstore: AppStoreApp,
   weather: WeatherApp,
   musicplayer: MusicPlayerApp,
+  videoplayer: VideoPlayerApp,
   'tab-manager': TabManager,
 };
 
@@ -445,11 +447,15 @@ export default function Desktop() {
       );
     }
     return (
-      <Window key={app.id} app={app}>
+      <Window
+        key={app.id}
+        app={app}
+        keepMountedOnMinimize={AppComponent === VideoPlayerApp}
+      >
         {app.component === 'tab-manager' ? (
           <AppComponent groupId={app.groupId} />
         ) : (
-          <AppComponent />
+          <AppComponent isMinimized={app.isMinimized} />
         )}
       </Window>
     );

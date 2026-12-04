@@ -46,7 +46,13 @@
     "music-player": "Reproductor de música",
     "notes": "Notas",
     "settings": "Configuración",
+    "video-player": "Reproductor de vídeo",
     "weather": "Clima"
+  },
+  "videoPlayer": {
+    "openFile": "Abrir vídeo",
+    "empty": "Elige un vídeo de este dispositivo. El archivo se queda aquí.",
+    "playbackError": "No se pudo reproducir este vídeo. Elige un archivo en un formato compatible con tu navegador."
   },
   "desktop": {
     "menu": "Escritorio",

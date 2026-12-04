@@ -46,7 +46,13 @@
     "music-player": "音樂播放器",
     "notes": "記事簿",
     "settings": "設定",
+    "video-player": "影片播放器",
     "weather": "天氣"
+  },
+  "videoPlayer": {
+    "openFile": "開啟影片",
+    "empty": "請選擇這部裝置上的影片。檔案會留喺裝置上。",
+    "playbackError": "無法播放呢段影片。請試用瀏覽器支援的檔案格式。"
   },
   "desktop": {
     "menu": "桌面",

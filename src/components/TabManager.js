@@ -16,6 +16,7 @@ import SettingsApp from '@/pages/apps/settings';
 import MonitorApp from '@/pages/apps/monitor';
 import FilemanagerApp from '@/pages/apps/filemanager';
 import Calculator from '@/pages/apps/calculator';
+import VideoPlayerApp from '@/pages/apps/videoplayer';
 
 const appComponents = {
   notes: NotesApp,
@@ -24,6 +25,7 @@ const appComponents = {
   monitor: MonitorApp,
   filemanager: FilemanagerApp,
   calculator: Calculator,
+  videoplayer: VideoPlayerApp,
 };
 
 const TabManager = ({ groupId, onClose }) => {

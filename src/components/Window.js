@@ -12,7 +12,11 @@ import ResizeHandles from '@/system/components/ResizeHandles';
 import TabManagerService from '@/system/services/TabManagerService';
 import { TASKBAR_HEIGHT } from '@/system/config/window';
 
-export default function Window({ app, children }) {
+export default function Window({
+  app,
+  children,
+  keepMountedOnMinimize = false,
+}) {
   const { state, dispatch } = useApp();
   const { theme } = useTheme();
 
@@ -196,7 +200,7 @@ export default function Window({ app, children }) {
       <SnapPreview layout={snapPreview} />
 
       <AnimatePresence>
-        {!app.isMinimized && !isGrouped && (
+        {!isGrouped && (!app.isMinimized || keepMountedOnMinimize) && (
           <motion.div
             initial={{
               scale: 0.8,
@@ -218,6 +222,7 @@ export default function Window({ app, children }) {
               ease: 'easeOut',
             }}
             className={`absolute ${theme.window.bg} ${theme.window.border} border rounded-lg shadow-lg overflow-hidden`}
+            hidden={app.isMinimized}
             style={{
               left: position.x,
               top: position.y,

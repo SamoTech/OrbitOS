@@ -25,6 +25,7 @@ const PALETTE = {
   calculator: ['#f58a5c', '#dc5a33'],
   monitor: ['#55cc84', '#2b9f5a'],
   'music-player': ['#f2689f', '#cf3d7b'],
+  'video-player': ['#6c76ec', '#4b4bc9'],
   weather: ['#49bdf2', '#1f8fd1'],
 };
 
@@ -95,6 +96,10 @@ const GLYPHS = {
     <path d="M27 24l17-4" stroke="${SOFT}" stroke-width="3.5" stroke-linecap="round"/>
     <ellipse cx="22.5" cy="43" rx="5.5" ry="4.5" fill="${W}"/>
     <ellipse cx="39.5" cy="39" rx="5.5" ry="4.5" fill="${W}"/>`,
+  // A video frame with a play button.
+  'video-player': (c) => `
+    <rect x="12" y="17" width="40" height="30" rx="5" fill="${W}"/>
+    <path d="M28 24.5 40 32l-12 7.5z" fill="${c}" stroke="${c}" stroke-width="2" stroke-linejoin="round"/>`,
   // A sun behind a cloud.
   weather: () => `
     <circle cx="26" cy="25" r="9" fill="#ffe08a"/>
@@ -111,6 +116,7 @@ const NAMES = {
   calculator: 'Calculator',
   monitor: 'System Monitor',
   'music-player': 'Music Player',
+  'video-player': 'Video Player',
   weather: 'Weather',
 };
 

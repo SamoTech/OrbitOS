@@ -46,7 +46,13 @@
     "music-player": "音乐播放器",
     "notes": "便签",
     "settings": "设置",
+    "video-player": "视频播放器",
     "weather": "天气"
+  },
+  "videoPlayer": {
+    "openFile": "打开视频",
+    "empty": "选择此设备上的视频。文件会保留在本机。",
+    "playbackError": "无法播放此视频。请尝试浏览器支持的文件格式。"
   },
   "desktop": {
     "menu": "桌面",

@@ -227,6 +227,7 @@ All routes live in `src/pages/api/` and are served under `/api`.
 | Monitor      | `MonitorApp.js`                 | `monitor.js`           |
 | Weather      | `WeatherApp.js`                 | `weather.js`           |
 | Music Player | `MusicPlayerApp.js`             | `musicplayer.js`       |
+| Video Player | `VideoPlayerApp.js`             | `videoplayer.js`       |
 | App Store    | `AppStoreApp.js`                | `appstore.js`          |
 
 The Notes app is a rich text editor with find and replace, word count,

@@ -46,7 +46,13 @@
     "music-player": "Musikplayer",
     "notes": "Notizen",
     "settings": "Einstellungen",
+    "video-player": "Videoplayer",
     "weather": "Wetter"
+  },
+  "videoPlayer": {
+    "openFile": "Video öffnen",
+    "empty": "Wähle ein Video von diesem Gerät. Die Datei bleibt auf dem Gerät.",
+    "playbackError": "Dieses Video konnte nicht abgespielt werden. Wähle eine Datei in einem Format, das dein Browser unterstützt."
   },
   "desktop": {
     "menu": "Schreibtisch",
